@@ -31,3 +31,11 @@ vim.opt.cursorline = true
 vim.opt.scrolloff = 10
 
 vim.opt.spell = true
+
+-- Headless (devcontainer/SSH) has no X/Wayland provider; fall back to OSC 52 so
+-- the `+` register reaches the host clipboard.
+if vim.fn.has('clipboard') == 0 then
+  vim.g.clipboard = 'osc52'
+  vim.g.loaded_clipboard_provider = nil
+  vim.cmd.runtime 'autoload/provider/clipboard.vim'
+end
