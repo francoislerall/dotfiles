@@ -1,0 +1,4 @@
+pane	terraform_azure-container-app	0	1	:*Z	0	TP-X1	:/home/francois/code/terraform/azure-container-app	1	nvim	:nvim
+pane	terraform_azure-container-app	0	1	:*Z	1	TP-X1	:/home/francois/code/terraform/azure-container-app	0	zsh	:
+window	terraform_azure-container-app	0	:nvim	1	:*Z	216e,145x33,0,0[145x21,0,0,0,145x11,0,22,1]	:
+state	terraform_azure-container-app	

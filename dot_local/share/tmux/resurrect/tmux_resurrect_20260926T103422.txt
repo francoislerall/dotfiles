@@ -1,0 +1,4 @@
+pane	hub_olca-mkl-fetcher	0	1	:*Z	0	TP-X1	:/home/francois/code/hub/olca-mkl-fetcher	1	nvim	:nvim
+pane	hub_olca-mkl-fetcher	0	1	:*Z	1	TP-X1	:/home/francois/code/hub/olca-mkl-fetcher	0	zsh	:
+window	hub_olca-mkl-fetcher	0	:nvim	1	:*Z	54fc,174x40,0,0[174x25,0,0,0,174x14,0,26,1]	:
+state	hub_olca-mkl-fetcher	

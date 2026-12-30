@@ -4,6 +4,7 @@
 # For a full list of active aliases, run `alias`.
 
 alias zshconf="nvim ~/.zshrc"
+alias zshsrc="source ~/.zshrc"
 ohmyzsh() {
     cd ~/.oh-my-zsh && "$EDITOR" .
 }
@@ -13,20 +14,39 @@ nvimconf() {
 olcapy() {
     cd ~/openLCA-data-1.4/python && "$EDITOR" .
 }
-localbin() {
-    cd ~/.local/bin && "$EDITOR" .
+mybin() {
+    cd ~/.local/my/bin && "$EDITOR" .
 }
 chezmoiconf() {
     tmux-res ~/.local/share/chezmoi/
 }
 alias alacrittyconf="nvim ~/.config/alacritty/alacritty.toml"
+alias ghosttyconf="nvim ~/.config/ghostty/config"
 
-alias py="python3.12"
+opencodeconf() {
+  cd ~/.config/opencode && "$EDITOR"
+}
 
-# Git (not found with the the git plugin)
+secrets() {
+  cd ~/.config/secrets && "$EDITOR"
+}
+
+devconf() {
+  cd ~/.config/dev && "$EDITOR"
+}
+
+alias dn="dev -i nvim"
+alias doc="dev -i opencode"
+
+alias py="python3.14"
+alias python="python3.14"
+
+# Git (not found with the git plugin)
 alias gcfx="git commit --fixup"
+alias gcwip="git commit -m \"WIP\""
 
 alias v="nvim"
+alias o="dev opencode"
 
 # openTofu
 alias tf='tofu'
@@ -43,6 +63,16 @@ alias tfo='tofu output'
 alias tfor='tofu output -raw'
 
 # SSH to Proxmox
-alias sshprox1="ssh root@51.89.67.15 -L 9001:51.89.67.15:8006"
-alias sshprox2="ssh root@54.36.108.24 -L 9002:54.36.108.24:8006"
-alias sshprox3="ssh root@51.83.140.180 -L 9003:51.83.140.180:8006"
+alias sshprox1="ssh 51.89.67.15 -L 9001:127.0.0.1:8006"
+alias sshprox2="ssh 54.36.108.24 -L 9002:127.0.0.1:8006"
+alias sshprox3="ssh 51.83.140.180 -L 9003:127.0.0.1:8006"
+
+# devcontainer
+alias dc="devcontainer"
+alias dcu="devcontainer up"
+alias dce="devcontainer exec"
+alias dcez="devcontainer exec --workspace-folder . zsh"
+
+# docker
+alias dkps='docker ps --format "table {{.ID}}\t{{.Names}}\t{{.Ports}}\t{{.Status}}\t{{.RunningFor}}"'
+alias dkpsa='docker ps -a --format "table {{.ID}}\t{{.Names}}\t{{.Ports}}\t{{.Status}}\t{{.RunningFor}}"'

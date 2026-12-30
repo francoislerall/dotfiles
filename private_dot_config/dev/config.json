@@ -1,0 +1,19 @@
+{
+  "additional-features": {
+    "ghcr.io/francoislerall/devcontainer-features/opencode:1.3": {},
+    "ghcr.io/francoislerall/devcontainer-features/nvim:1": {
+      "version": "v0.13.0"
+    }
+  },
+  "remote-env": {
+    "DEEPSEEK_API_KEY": "${localEnv:DEEPSEEK_API_KEY}",
+    "ANTHROPIC_API_KEY": "${localEnv:ANTHROPIC_API_KEY}",
+    "MISTRAL_API_KEY": "${localEnv:MISTRAL_API_KEY}"
+  },
+  "mounts": [
+    "type=bind,source=~/.config/opencode/devcontainer/AGENTS.md,target=/usr/local/share/opencode/config/AGENTS.md",
+    "type=bind,source=~/.config/opencode/devcontainer/opencode.jsonc,target=/usr/local/share/opencode/config/opencode.jsonc",
+    "type=bind,source=~/.config/opencode/devcontainer/cli.json,target=/usr/local/share/opencode/config/cli.json",
+    "type=bind,source=~/.config/nvim,target=/home/vscode/.config/nvim"
+  ]
+}

@@ -1,0 +1,8 @@
+pane	collectLCA_pcf-collector	0	1	:*Z	0	TP-X1	:/home/francois/code/collectLCA/pcf-collector	1	nvim	:nvim
+pane	collectLCA_pcf-collector	0	1	:*Z	1	TP-X1	:/home/francois/code/collectLCA/pcf-collector	0	zsh	:
+pane	collectLCA_pcf-collector	1	0	:-Z	0	OpenCode	:/home/francois/code/collectLCA/pcf-collector	1	node	:node /home/francois/.nvm/versions/node/v22.18.0/bin/devcontainer exec --workspace-folder /home/francois/code/collectLCA/pcf-collector bash -lc opencode
+pane	collectLCA_pcf-collector	1	0	:-Z	1	TP-X1	:/home/francois/code/collectLCA/pcf-collector	0	bash	:bash /home/francois/.local/bin/dev make run-backend
+pane	collectLCA_pcf-collector	1	0	:-Z	2	TP-X1	:/home/francois/code/collectLCA/pcf-collector	0	bash	:bash /home/francois/.local/bin/dev make run-frontend
+window	collectLCA_pcf-collector	0	:nvim	1	:*Z	99c3,153x36,0,0[153x22,0,0,1,153x13,0,23,2]	:
+window	collectLCA_pcf-collector	1	:node	0	:-Z	841f,153x36,0,0[153x22,0,0,3,153x13,0,23{106x13,0,23,4,46x13,107,23,5}]	:
+state	collectLCA_pcf-collector	

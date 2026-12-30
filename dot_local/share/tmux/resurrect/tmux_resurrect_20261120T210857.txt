@@ -1,0 +1,9 @@
+pane	onlineLCA_onlinelca	0	1	:*Z	0	TP-X1	:/home/francois/code/onlineLCA/onlinelca	1	nvim	:nvim
+pane	onlineLCA_onlinelca	0	1	:*Z	1	TP-X1	:/home/francois/code/onlineLCA/onlinelca/frontend	0	zsh	:
+pane	onlineLCA_onlinelca	1	0	:	0	OC | .devcontainer folder changes	:/home/francois/code/onlineLCA/onlinelca	0	node	:node /home/francois/.nvm/versions/node/v22.18.0/bin/devcontainer exec --workspace-folder . bash
+pane	onlineLCA_onlinelca	1	0	:	1	root@595f97ba980c: /workspaces/onlineLCA	:/home/francois/code/onlineLCA/onlinelca	1	node	:node /home/francois/.nvm/versions/node/v22.18.0/bin/devcontainer exec --workspace-folder . bash
+pane	onlineLCA_onlinelca	2	0	:-	0	root@595f97ba980c: /workspaces/onlineLCA	:/home/francois/code/onlineLCA/onlinelca	1	zsh	:
+window	onlineLCA_onlinelca	0	:nvim	1	:*Z	d501,174x40,0,0[174x25,0,0,1,174x14,0,26,8]	:
+window	onlineLCA_onlinelca	1	:node	0	:	494b,174x40,0,0[174x20,0,0,7,174x19,0,21,10]	:
+window	onlineLCA_onlinelca	2	:zsh	0	:-	ae46,174x40,0,0,9	:
+state	onlineLCA_onlinelca	

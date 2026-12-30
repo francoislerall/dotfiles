@@ -1,0 +1,4 @@
+pane	python_ipc	0	1	:*Z	0	TP-X1	:/home/francois/code/python/ipc	1	nvim	:nvim
+pane	python_ipc	0	1	:*Z	1	TP-X1	:/home/francois/code/python/ipc	0	zsh	:
+window	python_ipc	0	:nvim	1	:*Z	da6e,145x33,0,0[145x16,0,0,0,145x16,0,17,1]	:
+state	python_ipc	

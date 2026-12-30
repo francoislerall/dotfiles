@@ -1,0 +1,4 @@
+pane	hub_olca-mkl	0	1	:*Z	0	TP-X1	:/home/francois/code/hub/olca-mkl	1	nvim	:nvim
+pane	hub_olca-mkl	0	1	:*Z	1	TP-X1	:/home/francois/code/hub/olca-mkl	0	zsh	:
+window	hub_olca-mkl	0	:nvim	1	:*Z	216e,145x33,0,0[145x21,0,0,0,145x11,0,22,1]	:
+state	hub_olca-mkl	

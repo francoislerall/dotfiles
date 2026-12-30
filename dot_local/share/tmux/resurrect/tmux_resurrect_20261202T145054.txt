@@ -1,0 +1,6 @@
+pane	onlineLCA_pdf-converter	0	1	:*Z	0	TP-X1	:/home/francois/code/onlineLCA/pdf-converter	1	nvim	:nvim .
+pane	onlineLCA_pdf-converter	0	1	:*Z	1	TP-X1	:/home/francois/code/onlineLCA/pdf-converter	0	zsh	:
+pane	onlineLCA_pdf-converter	1	0	:-	0	OpenCode	:/home/francois/code/onlineLCA/pdf-converter	1	node	:node /home/francois/.nvm/versions/node/v22.18.0/bin/devcontainer exec --workspace-folder . bash -lc opencode
+window	onlineLCA_pdf-converter	0	:nvim	1	:*Z	9cb1,147x33,0,0[147x16,0,0,1,147x16,0,17,2]	:
+window	onlineLCA_pdf-converter	1	:node	0	:-	b900,147x33,0,0,3	:
+state	onlineLCA_pdf-converter	

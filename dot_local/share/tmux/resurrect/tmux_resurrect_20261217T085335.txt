@@ -1,0 +1,5 @@
+pane	tools_devcontainer-features	0	1	:*	0	TP-X1	:/home/francois/code/tools/devcontainer-features	1	nvim	:nvim
+pane	tools_devcontainer-features	1	0	:-	0	OpenCode	:/home/francois/code/tools/devcontainer-features	1	node	:node /home/francois/.nvm/versions/node/v22.18.0/bin/devcontainer exec --workspace-folder /home/francois/code/tools/devcontainer-features bash -lc opencode
+window	tools_devcontainer-features	0	:nvim	1	:*	c33d,153x36,0,0,0	:
+window	tools_devcontainer-features	1	:node	0	:-	c33e,153x36,0,0,1	:
+state	tools_devcontainer-features	

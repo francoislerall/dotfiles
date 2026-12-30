@@ -1,0 +1,6 @@
+pane	tools_olca-license	0	1	:*Z	0	TP-X1	:/home/francois/code/tools/olca-license	1	nvim	:nvim
+pane	tools_olca-license	0	1	:*Z	1	TP-X1	:/home/francois/code/tools/olca-license	0	zsh	:
+pane	tools_olca-license	1	0	:-	0	TP-X1	:/home/francois/code/tools/olca-license	1	zsh	:
+window	tools_olca-license	0	:nvim	1	:*Z	c0c1,153x36,0,0[153x23,0,0,0,153x12,0,24,2]	:
+window	tools_olca-license	1	:zsh	0	:-	b5be,139x32,0,0,1	:
+state	tools_olca-license	

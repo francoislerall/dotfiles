@@ -1,0 +1,178 @@
+#!/usr/bin/env bash
+# dev: run things inside the project's devcontainer.
+#
+#   dev                 interactive shell
+#   dev opencode ...    interactive tool (keeps the TTY)
+#   dev <cmd...>        run a server detached in the container; it is killed
+#                       on exit / hangup / the next start.
+#   dev --log           print the path of the latest container-startup log
+#                       (e.g. `less -R "$(dev --log)"`)
+#
+# One argument is treated as a shell string ("npm run dev && foo");
+# several arguments are quoted individually (exact argv).
+#
+# Env: DATA           extra data mount requested by the compose file
+#      DEV_WATCHDOG   seconds before a stuck server is torn down
+#                     (default 86400, 0 = disabled)
+
+msg() { printf 'dev: %s\n' "$*" >&2; }
+die() { msg "$*"; exit 1; }
+
+for c in devcontainer flock md5sum; do
+  command -v "$c" >/dev/null 2>&1 || die "'$c' not found in PATH"
+done
+hash8() { md5sum | cut -c1-8; }
+
+# --- workspace: nearest ancestor with .devcontainer, else ~/workspace -------
+workspace=$PWD
+while [ ! -d "$workspace/.devcontainer" ]; do
+  if [ "$workspace" = / ] || [ -z "$workspace" ]; then
+    workspace="$HOME/workspace"
+    [ -d "$workspace/.devcontainer" ] \
+      || die "no .devcontainer in $PWD (or above) and none in $workspace"
+    break
+  fi
+  workspace="${workspace%/*}"
+done
+
+# --- private state dir (lock, config hash, startup log) ---------------------
+state="${XDG_STATE_HOME:-$HOME/.local/state}/dev"
+mkdir -p "$state" && chmod 700 "$state" || die "cannot create $state"
+
+key="$(printf '%s' "$workspace" | hash8)"
+lock="$state/up-$key.lock"
+config="$state/config-$key"
+log="$state/up-$key.log"
+
+if [ "${1:-}" = "--log" ]; then
+  [ -e "$log" ] || die "no startup log yet for $workspace"
+  printf '%s\n' "$log"
+  exit 0
+fi
+
+# Strip CR and ANSI escapes so log lines are safe to show on a terminal.
+sanitize() { tr -d '\r' | sed $'s/\e\\[[0-9;?]*[A-Za-z]//g'; }
+
+# --- command string for the remote shell ------------------------------------
+cmd=""
+if [ "$#" -eq 1 ]; then cmd="$1"
+elif [ "$#" -gt 1 ]; then cmd="$(printf '%q ' "$@")"
+fi
+
+# --- cleanup ----------------------------------------------------------------
+watchdog_pid=""
+server_pid=""
+pidfile=""
+
+stop_remote() {
+  [ -n "$pidfile" ] || return 0
+  # TERM the whole process group, escalate to KILL after ~5s, then drop the
+  # pidfile only once the group is gone.
+  devcontainer exec --workspace-folder "$workspace" bash -c '
+    f=$1
+    [ -f "$f" ] || exit 0
+    pid=$(cat "$f" 2>/dev/null)
+    if [ -n "$pid" ]; then
+      kill -TERM -- "-$pid" 2>/dev/null
+      for _ in 1 2 3 4 5 6 7 8 9 10; do
+        kill -0 -- "-$pid" 2>/dev/null || break
+        sleep 0.5
+      done
+      kill -KILL -- "-$pid" 2>/dev/null
+    fi
+    rm -f "$f"
+  ' _ "$pidfile" >/dev/null 2>&1
+}
+
+cleanup() {
+  trap - EXIT
+  [ -n "$watchdog_pid" ] && kill -TERM "$watchdog_pid" 2>/dev/null
+  stop_remote
+}
+trap cleanup EXIT
+trap 'exit 129' HUP
+trap 'exit 130' INT
+trap 'exit 143' TERM
+
+# --- container state --------------------------------------------------------
+additional_features='{"ghcr.io/francoislerall/devcontainer-features/opencode:1":{"plugins":"opencode-vim@latest","themeName":"tokyonight","sessionThinking":"show","sessionVerbosity":"medium","sessionPermissions":"prompt","tabsMode":"on","diffsView":"auto","promptPaste":"full"}}'
+
+# Hash everything that affects the container: the requested DATA mount, the
+# extra features, and every file under .devcontainer (compose, Dockerfile,
+# .env, scripts...).
+config_hash="$({
+  printf 'DATA=%s\nFEATURES=%s\n' "${DATA-}" "$additional_features"
+  find "$workspace/.devcontainer" -type f 2>/dev/null | LC_ALL=C sort |
+    while IFS= read -r f; do printf '== %s\n' "$f"; cat "$f"; done
+} | hash8)"
+
+container_running() { devcontainer exec --workspace-folder "$workspace" true >/dev/null 2>&1; }
+config_changed()    { [ "$(cat "$config" 2>/dev/null)" != "$config_hash" ]; }
+
+# Serialised with a lock so concurrent `dev` calls don't start it twice.
+up() {
+  (
+    flock -n 9 || { msg "waiting for another dev instance to start the container"; flock 9 || exit 1; }
+    # Someone else may have brought it up while we waited for the lock.
+    if container_running && ! config_changed; then exit 0; fi
+    extra=()
+    config_changed && extra=(--remove-existing-container)
+    devcontainer up --workspace-folder "$workspace" \
+      --additional-features "$additional_features" "${extra[@]}" \
+      >"$log" 2>&1 9>&-
+    rc=$?
+    [ "$rc" = 0 ] && printf '%s' "$config_hash" >"$config"
+    exit "$rc"
+  ) 9>"$lock"
+}
+
+reason=""
+if ! container_running; then reason="not running"
+elif config_changed; then reason="config changed"
+fi
+
+if [ -n "$reason" ]; then
+  msg "starting container for $workspace ($reason), log: $log"
+  if ! up; then
+    msg "devcontainer up failed; last lines of $log:"
+    tail -n 30 "$log" | sanitize | sed 's/^/  | /' >&2
+    exit 1
+  fi
+  msg "container ready"
+fi
+
+# --- interactive commands: keep the TTY, no cleanup tricks -------------------
+case "${1:-}" in
+  "")       exec devcontainer exec --workspace-folder "$workspace" bash ;;
+  opencode) exec devcontainer exec --workspace-folder "$workspace" bash -lc "$cmd" ;;
+esac
+
+# --- servers: detached in the container, killed on exit/hangup/next start ----
+pidfile="/tmp/dev-$(printf '%s' "$cmd" | hash8).pid"
+
+stop_remote   # leftovers from a previous session (e.g. after kill-server)
+
+# Called directly (no wrapper function/subshell) so $! is the devcontainer
+# process itself and can be signalled.
+devcontainer exec --workspace-folder "$workspace" \
+  setsid --wait bash -lc "echo \$\$ > $pidfile; $cmd" &
+server_pid=$!
+
+# Watchdog: if the server never exits (e.g. a child holds the pty open),
+# tear it down after $DEV_WATCHDOG seconds.
+watchdog="${DEV_WATCHDOG:-86400}"
+if [ "$watchdog" -gt 0 ] 2>/dev/null; then
+  (
+    sleep "$watchdog" &
+    s=$!
+    trap 'kill "$s" 2>/dev/null; exit 0' TERM
+    wait "$s"
+    msg "server did not exit after ${watchdog}s, stopping it"
+    stop_remote
+    kill -TERM "$server_pid" 2>/dev/null
+  ) &
+  watchdog_pid=$!
+fi
+
+wait "$server_pid"
+exit $?   # EXIT trap cancels the watchdog and stops the remote group

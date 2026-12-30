@@ -1,0 +1,15 @@
+pane	onlineLCA_pdf-converter	0	1	:*Z	0	:/home/francois/code/onlineLCA/pdf-converter	1	nvim	906947	:tmux -L collectLCA_pcf-collector_sock new-session -s collectLCA_pcf-collector -c /home/francois/code/collectLCA/pcf-collector
+nvim
+nvim
+node /home/francois/code/collectLCA/pcf-collector/ui/.next/dev/build/chunks/pool_entry-[turbopack-node]_transforms_postcss_ts_0tp-k2vy8nj6i._.js 43269
+docker exec -i -u vscode -e VSCODE_REMOTE_CONTAINERS_SESSION=e6b03847-44b2-423f-8544-b3c07babb07f cd2a61a80560896c0863fece2fcbbff4811007a0e7ff93ae160eb6a663cf8323 /bin/sh
+docker exec -i -t -u vscode -e PYTHON_SHA256=de414a57119abef52784d8993e341d53aed635fc2b05c2607d9f98a2c5b72032 -e HOSTNAME=cd2a61a80560 -e PYTHON_VERSION=3.14.10 -e PIPX_BIN_DIR=/usr/local/py-utils/bin -e HOME=/home/vscode -e LANG=C.UTF-8 -e LS_COLORS= -e NVM_SYMLINK_CURRENT=true -e UV_LINK_MODE=copy -e PYTHON_PATH=/usr/local/python/current -e NVM_DIR=/usr/local/share/nvm -e USER=vscode -e PIPX_HOME=/usr/local/py-utils -e SHLVL=1 -e NVM_CD_FLAGS= -e PROMPT_DIRTRIM=4 -e PATH=/home/vscode/.opencode/bin:/usr/local/python/current/bin:/usr/local/py-utils/bin:/usr/local/jupyter:/usr/local/share/nvm/current/bin:/usr/local/bin:/home/vscode/.opencode/bin:/usr/local/python/current/bin:/usr/local/py-utils/bin:/usr/local/jupyter:/usr/local/share/nvm/current/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/vscode/.local/bin -e UV_PROJECT_ENVIRONMENT=/home/vscode/.venv -e _=/usr/bin/cat -w /workspace cd2a61a80560896c0863fece2fcbbff4811007a0e7ff93ae160eb6a663cf8323 bash -lc opencode
+nvim
+bash /home/francois/.local/bin/dev make run-backend DATA_DIR=/data/example
+opencode
+pane	onlineLCA_pdf-converter	0	1	:*Z	1	TP-X1	:/home/francois/code/onlineLCA/pdf-converter	0	zsh	:
+pane	onlineLCA_pdf-converter	1	0	:-Z	0	OC | DeepSeek auto-connect in devcontainer	:/home/francois/code/onlineLCA/pdf-converter	1	node	:node /home/francois/.nvm/versions/node/v22.18.0/bin/devcontainer exec --workspace-folder . bash -lc opencode
+pane	onlineLCA_pdf-converter	1	0	:-Z	1	TP-X1	:/home/francois/code/onlineLCA/pdf-converter	0	zsh	:
+window	onlineLCA_pdf-converter	0	:nvim	1	:*Z	e3b0,147x33,0,0[147x21,0,0,0,147x11,0,22,6]	:
+window	onlineLCA_pdf-converter	1	:node	0	:-Z	74de,147x33,0,0[147x23,0,0,3,147x9,0,24,5]	:
+state	onlineLCA_pdf-converter	

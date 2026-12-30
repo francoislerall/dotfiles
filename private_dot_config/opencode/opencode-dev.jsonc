@@ -1,0 +1,12 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "deepseek/deepseek-flash",
+  "update": "auto",
+  "lsp": true,
+
+  "agent": {
+    "explore": {
+      "model": "deepseek/deepseek-flash",
+    },
+  },
+}

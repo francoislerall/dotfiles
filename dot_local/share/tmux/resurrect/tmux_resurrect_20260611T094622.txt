@@ -1,0 +1,6 @@
+pane	python_ipc	0	1	:*Z	0	TP-X1	:/home/francois/code/python/ipc	1	nvim	:nvim
+pane	python_ipc	0	1	:*Z	1	TP-X1	:/home/francois/code/python/ipc	0	zsh	:
+pane	python_ipc	1	0	:-	0	TP-X1	:/home/francois/code/python/ipc	1	bash	:/bin/bash /home/francois/openLCA/bin/ipc-server.sh dev
+window	python_ipc	0	:nvim	1	:*Z	da6e,145x33,0,0[145x16,0,0,0,145x16,0,17,1]	:
+window	python_ipc	1	:bash	0	:-	b7ff,145x33,0,0,2	:
+state	python_ipc	

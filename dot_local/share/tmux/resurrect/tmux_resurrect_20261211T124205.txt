@@ -1,0 +1,6 @@
+pane	openlca_olca-server	0	1	:*Z	0	TP-X1	:/home/francois/code/openlca/olca-server	1	nvim	:nvim
+pane	openlca_olca-server	0	1	:*Z	1	TP-X1	:/home/francois/code/openlca/olca-server	0	zsh	:
+pane	openlca_olca-server	1	0	:-	0	OpenCode	:/home/francois/code/openlca/olca-server	1	node	:node /home/francois/.nvm/versions/node/v22.18.0/bin/devcontainer exec --workspace-folder /home/francois/code/openlca/olca-server bash -lc opencode
+window	openlca_olca-server	0	:nvim	1	:*Z	c0c1,153x36,0,0[153x23,0,0,0,153x12,0,24,2]	:
+window	openlca_olca-server	1	:node	0	:-	c33e,153x36,0,0,1	:
+state	openlca_olca-server	

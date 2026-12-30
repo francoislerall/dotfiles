@@ -40,3 +40,14 @@ export PATH
 # tmuxifier
 export PATH=$PATH:$HOME/.tmux/plugins/tmuxifier/bin
 
+# opencode
+export PATH=/home/francois/.opencode/bin:$PATH
+
+# NVM global binaries (Node 22)
+export PATH="$HOME/.nvm/versions/node/v22.18.0/bin:$PATH"
+
+# local user binaries
+export PATH="$HOME/.local/my/bin:$HOME/.local/bin:$PATH"
+
+# Bootdev
+export PATH=$PATH:$HOME/go/bin

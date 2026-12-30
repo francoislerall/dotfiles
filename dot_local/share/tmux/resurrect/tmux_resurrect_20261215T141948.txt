@@ -1,0 +1,5 @@
+pane	server_security	0	1	:*	0	TP-X1	:/home/francois/code/server/security	1	nvim	:nvim
+pane	server_security	1	0	:-	0	TP-X1	:/home/francois/code/server/security	1	node	:node /home/francois/.nvm/versions/node/v22.18.0/bin/devcontainer exec --workspace-folder /home/francois/workspace bash -lc opencode
+window	server_security	0	:nvim	1	:*	c33d,153x36,0,0,0	:
+window	server_security	1	:bash	0	:-	c33e,153x36,0,0,1	:
+state	server_security	

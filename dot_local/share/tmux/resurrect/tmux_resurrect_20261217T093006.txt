@@ -1,0 +1,6 @@
+pane	tools_devcontainer-features	0	1	:*Z	0	TP-X1	:/home/francois/code/tools/devcontainer-features	1	nvim	:nvim
+pane	tools_devcontainer-features	0	1	:*Z	1	TP-X1	:/home/francois/code/tools/devcontainer-features	0	zsh	:
+pane	tools_devcontainer-features	1	0	:-	0	OC | Per-workspace configuration	:/home/francois/code/tools/devcontainer-features	1	node	:node /home/francois/.nvm/versions/node/v22.18.0/bin/devcontainer exec --workspace-folder /home/francois/code/tools/devcontainer-features bash -lc opencode
+window	tools_devcontainer-features	0	:nvim	1	:*Z	c0c1,153x36,0,0[153x23,0,0,0,153x12,0,24,2]	:
+window	tools_devcontainer-features	1	:node	0	:-	c33e,153x36,0,0,1	:
+state	tools_devcontainer-features	

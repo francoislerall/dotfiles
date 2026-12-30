@@ -1,0 +1,2 @@
+[2026-12-07T14:38:19.653Z] @devcontainers/cli 0.90.0. Node.js v22.18.0. linux 7.0.0-44-generic x64.
+{"outcome":"success","containerId":"cb8f7ac1525c9fde2f6d1c84c3c684395a21a2dfbc05d201f3a173be63e1eb3d","remoteUser":"vscode","remoteWorkspaceFolder":"/workspaces/workspace","ociAuthDiagnostics":{"authLookupWouldBeBlocked":false,"registryRedirectWouldPreventCredentialForwarding":false,"authServerRedirect":false}}

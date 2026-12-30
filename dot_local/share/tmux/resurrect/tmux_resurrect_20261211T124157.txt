@@ -1,0 +1,5 @@
+pane	openlca_olca-server	0	1	:*	0	TP-X1	:/home/francois/code/openlca/olca-server	1	nvim	:nvim
+pane	openlca_olca-server	1	0	:-	0	TP-X1	:/home/francois/code/openlca/olca-server	1	bash	:bash /home/francois/.local/bin/dev opencode
+window	openlca_olca-server	0	:nvim	1	:*	c33d,153x36,0,0,0	:
+window	openlca_olca-server	1	:bash	0	:-	c33e,153x36,0,0,1	:
+state	openlca_olca-server	

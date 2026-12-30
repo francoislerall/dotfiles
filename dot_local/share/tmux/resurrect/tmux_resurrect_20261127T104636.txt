@@ -1,0 +1,6 @@
+pane	collectLCA_pcf-collector	0	1	:*	0	TP-X1	:/home/francois/code/collectLCA/pcf-collector	1	nvim	:nvim
+pane	collectLCA_pcf-collector	1	0	:-	0	TP-X1	:/home/francois/code/collectLCA/pcf-collector/server	1	java	:/usr/bin/java -classpath /opt/maven/boot/plexus-classworlds-2.6.0.jar -Dclassworlds.conf=/opt/maven/bin/m2.conf -Dmaven.home=/opt/maven -Dlibrary.jansi.path=/opt/maven/lib/jansi-native -Dmaven.multiModuleProjectDirectory=/home/francois/code/collectLCA/pcf-collector/server org.codehaus.plexus.classworlds.launcher.Launcher spring-boot:run
+pane	collectLCA_pcf-collector	1	0	:-	1	TP-X1	:/home/francois/code/collectLCA/pcf-collector/ui	0	npm	:npm run dev
+window	collectLCA_pcf-collector	0	:nvim	1	:*	b8fd,147x33,0,0,0	:
+window	collectLCA_pcf-collector	1	:java	0	:-	9cb1,147x33,0,0[147x16,0,0,1,147x16,0,17,2]	:
+state	collectLCA_pcf-collector	

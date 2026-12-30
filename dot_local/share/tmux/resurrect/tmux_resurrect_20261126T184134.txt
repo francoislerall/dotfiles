@@ -1,0 +1,7 @@
+pane	collectLCA_pcf-collector	0	1	:*	0	TP-X1	:/home/francois/code/collectLCA/pcf-collector	1	nvim	:nvim
+pane	collectLCA_pcf-collector	1	0	:-	0	:/home/francois/code/collectLCA/pcf-collector/ui	0	zsh	1124507	:
+pane	collectLCA_pcf-collector	1	0	:-	1	:/home/francois/code/collectLCA/pcf-collector/server	0	java	1431355	:
+pane	collectLCA_pcf-collector	1	0	:-	2	TP-X1	:/home/francois/code/collectLCA/pcf-collector/ui	1	npm	:npm run dev
+window	collectLCA_pcf-collector	0	:nvim	1	:*	b8fd,147x33,0,0,0	:
+window	collectLCA_pcf-collector	1	:npm	0	:-	beb1,147x33,0,0[147x15,0,0,1,147x17,0,16{73x17,0,16,4,73x17,74,16,6}]	:
+state	collectLCA_pcf-collector	

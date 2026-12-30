@@ -1,0 +1,13 @@
+{
+  "name": "dev",
+  "image": "mcr.microsoft.com/devcontainers/base:debian",
+  "remoteUser": "vscode",
+  "features": {
+    "ghcr.io/devcontainers/features/git:1": {}
+  },
+  "runArgs": [
+    "--name", "${localWorkspaceFolderBasename}",
+    "--security-opt=no-new-privileges", 
+    "--cap-drop=ALL"
+  ]
+}

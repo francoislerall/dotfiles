@@ -1,0 +1,8 @@
+pane	onlineLCA_onlinelca	0	1	:*Z	0	TP-X1	:/home/francois/code/onlineLCA/onlinelca	1	nvim	:nvim
+pane	onlineLCA_onlinelca	0	1	:*Z	1	:/home/francois/code/onlineLCA/onlinelca/frontend	:/home/francois/code/onlineLCA/onlinelca	0	zsh	:
+pane	onlineLCA_onlinelca	1	0	:-Z	0	OC | Number format toggle options	:/home/francois/code/onlineLCA/onlinelca	1	node	:node /home/francois/.nvm/versions/node/v22.18.0/bin/devcontainer exec --workspace-folder /home/francois/code/onlineLCA/onlinelca bash -lc opencode
+pane	onlineLCA_onlinelca	1	0	:-Z	1	TP-X1	:/home/francois/code/onlineLCA/onlinelca	0	make	:
+pane	onlineLCA_onlinelca	1	0	:-Z	2	TP-X1	:/home/francois/code/onlineLCA/onlinelca	0	make	:make run-frontend
+window	onlineLCA_onlinelca	0	:nvim	1	:*Z	40c1,153x36,0,0[153x23,0,0,0,153x12,0,24,1]	:
+window	onlineLCA_onlinelca	1	:node	0	:-Z	593d,153x36,0,0[153x23,0,0,2,153x12,0,24{111x12,0,24,3,41x12,112,24,4}]	:
+state	onlineLCA_onlinelca	

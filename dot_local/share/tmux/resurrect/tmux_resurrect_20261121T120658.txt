@@ -1,0 +1,9 @@
+pane	onlineLCA_onlinelca	0	1	:*Z	0	TP-X1	:/home/francois/code/onlineLCA/onlinelca	1	nvim	:nvim
+pane	onlineLCA_onlinelca	0	1	:*Z	1	TP-X1	:/home/francois/code/onlineLCA/onlinelca/frontend	0	zsh	:
+pane	onlineLCA_onlinelca	1	0	:-	0	TP-X1	:/home/francois/code/onlineLCA/onlinelca	0	node	:node /home/francois/.nvm/versions/node/v22.18.0/bin/devcontainer up
+pane	onlineLCA_onlinelca	1	0	:-	1	OpenCode	:/home/francois/code/onlineLCA/onlinelca	0	zsh	:
+pane	onlineLCA_onlinelca	1	0	:-	2	root@52f61ef7f226: /onlinelca	:/home/francois/code/onlineLCA/onlinelca	0	bash	:bash /home/francois/.local/bin/dev make run-backend
+pane	onlineLCA_onlinelca	1	0	:-	3	root@52f61ef7f226: /onlinelca	:/home/francois/code/onlineLCA/onlinelca	1	bash	:bash /home/francois/.local/bin/dev make run-frontend
+window	onlineLCA_onlinelca	0	:nvim	1	:*Z	e3b0,147x33,0,0[147x21,0,0,1,147x11,0,22,2]	:
+window	onlineLCA_onlinelca	1	:bash	0	:-	77af,147x33,0,0[147x1,0,0,3,147x18,0,2,4,147x12,0,21{109x12,0,21,5,37x12,110,21,6}]	:
+state	onlineLCA_onlinelca	

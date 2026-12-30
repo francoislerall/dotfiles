@@ -1,0 +1,8 @@
+pane	onlineLCA_onlinelca	0	1	:*Z	0	TP-X1	:/home/francois/code/onlineLCA/onlinelca	1	nvim	:nvim
+pane	onlineLCA_onlinelca	0	1	:*Z	1	:/home/francois/code/onlineLCA/onlinelca/frontend	:/home/francois/code/onlineLCA/onlinelca	0	zsh	:
+pane	onlineLCA_onlinelca	1	0	:-Z	0	OC | Team admin checkbox plan	:/home/francois/code/onlineLCA/onlinelca	1	node	:node /home/francois/.nvm/versions/node/v22.18.0/bin/devcontainer exec --workspace-folder . bash -lc opencode
+pane	onlineLCA_onlinelca	1	0	:-Z	1	TP-X1	:/home/francois/code/onlineLCA/onlinelca	0	bash	:bash /home/francois/.local/bin/dev make run-backend DATA_DIR=/data/example
+pane	onlineLCA_onlinelca	1	0	:-Z	2	TP-X1	:/home/francois/code/onlineLCA/onlinelca	0	bash	:bash /home/francois/.local/bin/dev make run-frontend-container
+window	onlineLCA_onlinelca	0	:nvim	1	:*Z	e3b0,147x33,0,0[147x21,0,0,1,147x11,0,22,2]	:
+window	onlineLCA_onlinelca	1	:node	0	:-Z	f4f9,147x33,0,0[147x21,0,0,3,147x11,0,22{108x11,0,22,4,38x11,109,22,5}]	:
+state	onlineLCA_onlinelca	
