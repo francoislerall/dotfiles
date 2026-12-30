@@ -1,0 +1,22 @@
+# Window
+maximize = true
+fullscreen = false
+
+# Decorations
+window-decoration = none
+gtk-titlebar = false
+
+# Padding
+window-padding-x = 0
+window-padding-y = 0
+window-padding-balance = false
+
+# Tabs
+window-show-tab-bar = never
+
+# Font
+font-size = 10
+
+# Cursor
+cursor-style = block
+shell-integration-features = no-cursor
